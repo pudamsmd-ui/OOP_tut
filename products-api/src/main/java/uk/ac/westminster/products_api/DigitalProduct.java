@@ -1,28 +1,38 @@
 package uk.ac.westminster.products_api;
 
-public class DigitalProduct extends Product {
+public class DigitalProduct extends Product implements Discountable{
     private String downloadUrl;
-    private double fileSizeMB;
+    private double fileSizeMb;
+    private double discountedPrice;
 
-    public DigitalProduct() {
 
+    public DigitalProduct(){}
+    public DigitalProduct(Long id,String name,double price,String downloadUrl,double fileSizeMb)
+    {
+        super(id,name,price);
+
+        this.downloadUrl=downloadUrl;
+        this.fileSizeMb=fileSizeMb;
     }
-    // No-arg constructor required by Jackson for JSON deserialization
-    public DigitalProduct(Long id,
-                          String name,
-                          double price,
-                          String downloadUrl,
-                          Double fileSizeMB) {
-        // Full constructor passing shared fields to the parent via super(...)
-        super(id, name, price);// MUST be the first statement
-        this.downloadUrl = downloadUrl;
-        this.fileSizeMB = fileSizeMB;
+    public double getFileSizeMb(){
+        return this.fileSizeMb;
     }
-    public String getDownloadUrl() {
-        return downloadUrl;
+    public String getDownloadUrl(){
+        return this.downloadUrl;
+    }
+    @Override
+    public String getSummary() {
+        return "Digital: " + getName()
+                + " | Download: " + downloadUrl;
+    }
+    @Override
+    public void applyDiscount(double rate) {
+        this.discountedPrice = getPrice() * (1 - rate);
     }
 
-    public double getFileSizeMB() {
-        return fileSizeMB;
+    @Override
+    public double getDiscountedPrice() {
+        return discountedPrice;
     }
+
 }

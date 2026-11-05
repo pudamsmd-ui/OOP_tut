@@ -1,33 +1,36 @@
 package uk.ac.westminster.products_api;
+// A PhysicalProduct IS-A Product because it has everything a Product has (id, name, price and their getters), so it can be used anywhere a Product is expected.
+// A ShoppingCart is NOT a Product, because a cart contains products rather than being one. That is HAS-A, so it holds a List<Product> as a field instead of using extends.
 
-/**
- * A Physical Product IS-A Product because every shipped item shares core attributes like id, name, and price.
- * Non-example (HAS-A relationship): ShoppingCart, Order, or Warehouse contain products rather than inheriting from Product.
- */
-public class PhysicalProduct extends Product {
+public class PhysicalProduct extends Product implements Discountable {
     private double weightKg;
-    private String dimensions;
-
-    // No-arg constructor required by Jackson
+    private String dimension;
+    private double discountedPrice;
     public PhysicalProduct() {
     }
-
-    // Full constructor passing shared fields to the parent via super(...)
-    public PhysicalProduct(Long id,
-                           String name,
-                           double price,
-                           double weightKg,
-                           String dimensions) {
-        super(id, name, price); // MUST be the first statement
+    public PhysicalProduct(Long id, String name, double price, double weightKg, String dimension) {
+        super(id, name, price);
         this.weightKg = weightKg;
-        this.dimensions = dimensions;
+        this.dimension = dimension;
     }
-
     public double getWeightKg() {
-        return weightKg;
+        return this.weightKg;
     }
-
-    public String getDimensions() {
-        return dimensions;
+    public String getDimension() {
+        return this.dimension;
+    }
+    @Override
+    public String getSummary() {
+        return "Physical: " + getName()
+                + " | Weight: " + weightKg + " kg" + "| Dimension : " + dimension;
+    }
+    @Override
+    public void applyDiscount(double rate) {
+        double capped = Math.min(rate, 0.20);
+        this.discountedPrice = getPrice() * (1 - capped);
+    }
+    @Override
+    public double getDiscountedPrice() {
+        return discountedPrice;
     }
 }

@@ -1,23 +1,26 @@
 package uk.ac.westminster.products_api;
 
-public class Product {
+public abstract class Product {
 
     private Long id;
     private String name;
     private double price;
 
-    public Product() {}
+    public Product() {
+    }
 
     public Product(Long id, String name, double price) {
         this.id = id;
         this.name = name;
         this.price = price;
     }
+    // Abstract method: no body, subclasses MUST implement it[cite: 8]
+    public abstract String getSummary();
 
     public Long getId() {
         return id;
     }
-
+    public abstract String getSummery();
 //    private String getName() {
 //        return name;
 //    }
@@ -37,7 +40,7 @@ public class Product {
         this.price = price;
     }
 
-    public String getName(){
+    public String getName() {
         return name;
     }
 

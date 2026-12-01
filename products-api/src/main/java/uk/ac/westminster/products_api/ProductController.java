@@ -24,7 +24,7 @@ public class ProductController {
 
     @GetMapping("/products/{id}")
     public Product getProductById(@PathVariable Long id) {
-        return productService.getProductById(id).orElse(null);
+        return productService.getProductById(id);
     }
     //Temporary: Product is abstract, Jackson can't build it from JSON, so we use a concrete subclass for now.
     @PostMapping("/products")
